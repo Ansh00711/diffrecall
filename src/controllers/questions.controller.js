@@ -44,5 +44,8 @@ export function getTodayQuestion(req, res) {
     return res.status(200).json({ message: "Nothing due today" });
   }
 
-  return res.status(200).json(question);
+  return res.status(200).json({
+    id: question.id,
+    question: question.question,
+  });
 }

@@ -1,4 +1,4 @@
-// Run the server in one terminal, then in another: node test-questions.js
+// Run the server in one terminal, then in another: npm test
 const URL = "http://localhost:3000/questions";
 let passed = 0;
 let total = 0;

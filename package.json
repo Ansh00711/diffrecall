@@ -2,10 +2,11 @@
   "name": "diffrecall",
   "version": "1.0.0",
   "description": "",
-  "main": "server.js",
+  "main": "src/server.js",
   "scripts": {
-    "test": "node test-questions.js",
-    "dev": "node --watch server.js"
+    "test": "node tests/questions.test.js",
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
   },
   "keywords": [],
   "author": "",

@@ -1,6 +1,8 @@
 // What happens for each /questions request: check it, do the work, reply.
-import { addQuestion } from "../data/questions.store.js";
 import { today } from "../utils/date.js";
+import { addQuestion, findDueQuestion } from "../data/questions.store.js";
+
+
 
 // POST /questions  ->  save a new question
 export function createQuestion(req, res) {
@@ -30,4 +32,17 @@ export function createQuestion(req, res) {
   addQuestion(newItem);
 
   return res.status(201).json(newItem);
+}
+
+
+
+// GET /questions/today  ->  the one question to answer today
+export function getTodayQuestion(req, res) {
+  const question = findDueQuestion(today());
+
+  if (question === undefined) {
+    return res.status(200).json({ message: "Nothing due today" });
+  }
+
+  return res.status(200).json(question);
 }

@@ -2,10 +2,8 @@
 import { today } from "../utils/date.js";
 import { addQuestion, findDueQuestion } from "../data/questions.store.js";
 
-
-
 // POST /questions  ->  save a new question
-export function createQuestion(req, res) {
+export async function createQuestion(req, res) {
   const body = req.body;
 
   // Nothing was sent at all
@@ -24,23 +22,20 @@ export function createQuestion(req, res) {
   }
 
   const newItem = {
-    id: Math.floor(Math.random() * 1000000),
     question: body.question,
     answer: body.answer,
     nextDue: today(), // a new question is due today
   };
-  addQuestion(newItem);
+  const saved = await addQuestion(newItem);
 
-  return res.status(201).json(newItem);
+  return res.status(201).json(saved);
 }
 
-
-
 // GET /questions/today  ->  the one question to answer today
-export function getTodayQuestion(req, res) {
-  const question = findDueQuestion(today());
+export async function getTodayQuestion(req, res) {
+  const question = await findDueQuestion(today());
 
-  if (question === undefined) {
+  if (question === null) {
     return res.status(200).json({ message: "Nothing due today" });
   }
 

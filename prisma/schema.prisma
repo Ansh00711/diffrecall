@@ -1,0 +1,19 @@
+// The shape of our database. Prisma turns this into real tables.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql" 
+}
+
+// One saved question. PostgreSQL gives each one its id: 1, 2, 3...
+model Question {
+  id       Int    @id @default(autoincrement())
+  question String
+  answer   String
+  nextDue  String
+  // YOUR TURN: add the other two fields
+}

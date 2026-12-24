@@ -1,0 +1,20 @@
+# PostgreSQL for local development.
+# Start: docker compose up -d      Stop: docker compose down
+services:
+  db:
+    image: postgres:17
+    container_name: diffrecall-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      # Your PC's port 5433 leads to PostgreSQL's own port 5432.
+      # 127.0.0.1 means only this computer can connect.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      # Keeps the data when the container stops or is removed.
+      - diffrecall-data:/var/lib/postgresql/data
+
+volumes:
+  diffrecall-data:

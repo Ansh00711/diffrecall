@@ -24,7 +24,7 @@ export async function createQuestion(req, res) {
   const newItem = {
     question: body.question,
     answer: body.answer,
-    nextDue: today(), // a new question is due today
+    nextDue: daysFromNow(7), // a new question is due in 7 days
   };
   const saved = await addQuestion(newItem);
 

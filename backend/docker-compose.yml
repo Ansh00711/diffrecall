@@ -1,5 +1,8 @@
 # PostgreSQL for local development.
 # Start: docker compose up -d      Stop: docker compose down
+# Fixed name, so Docker keeps using the same saved data whatever this folder is called.
+name: diffrecall
+
 services:
   db:
     image: postgres:17

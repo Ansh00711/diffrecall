@@ -1,6 +1,6 @@
 // What happens for each /questions request: check it, do the work, reply.
-import { today } from "../utils/date.js";
-import { addQuestion, findDueQuestion, findQuestionById } from "../data/questions.store.js";
+import { today, daysFromNow } from "../utils/date.js";
+import { addQuestion, findDueQuestion, findQuestionById, updateNextDue } from "../data/questions.store.js";
 
 // POST /questions  ->  save a new question
 export async function createQuestion(req, res) {
@@ -68,4 +68,39 @@ export async function getAnswer(req, res) {
           
           // 4. Reply 200 with only the answer
           res.status(200).json({ answer: question.answer });
+}
+
+
+
+// POST /questions/:id/review  ->  save if you knew it, set the next date
+export async function reviewQuestion(req, res) {
+  const id = Number(req.params.id);
+  const body = req.body;
+
+  // 1. Bad id?  ->  400 (same check as getAnswer)
+         if( id < 1 || !Number.isInteger(id) || id > 2147483647){
+          res.status(400).json({ error: "Invalid question id" });
+          return;
+        }
+  // 2. No body, or knewIt isn't true/false?  ->  400, "knewIt must be true or false"
+  //    Hint: typeof true gives "boolean"
+        if(!body || typeof body.knewIt !== "boolean"){
+          res.status(400).json({ error: "knewIt must be true or false" });
+          return;
+        }
+
+  // 3. Find the question. Not found?  ->  404
+          const question = await findQuestionById(id)
+          if(!question){
+            res.status(404).json({ error: "Question not found" });
+            return;
+          }
+  // 4. Work out the new date: 7 days if knewIt is true, otherwise 1 day
+          const nextDueDate = body.knewIt === true ? daysFromNow(7) : daysFromNow(1) ;
+
+
+  // 5. Save it with updateNextDue, then reply 200 with the id and the new nextDue
+         await updateNextDue(question.id, nextDueDate)
+         return res.status(200).json({ id, nextDue: nextDueDate})
+
 }

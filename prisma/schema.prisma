@@ -15,5 +15,5 @@ model Question {
   question String
   answer   String
   nextDue  String
-  // YOUR TURN: add the other two fields
+  
 }

@@ -21,3 +21,10 @@ export async function findDueQuestion(date) {
 export async function findQuestionById(id) {
   return await prisma.question.findUnique({ where: { id: id } });
 }
+
+export async function updateNextDue(id, nextDue) {
+  return await prisma.question.update({
+    where: { id: id },
+    data: { nextDue: nextDue },
+  });
+}

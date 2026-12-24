@@ -16,3 +16,8 @@ export async function findDueQuestion(date) {
     orderBy: {nextDue : "asc"},
   });
 }
+
+
+export async function findQuestionById(id) {
+  return await prisma.question.findUnique({ where: { id: id } });
+}

@@ -4,10 +4,14 @@ import questionsRoutes from "./routes/questions.routes.js";
 
 const app = express();
 
-// Turns a JSON body into req.body. Broken JSON gets a 400 here.
-app.use(express.json());
 
-// GET /health  ->  is the server alive?
+app.use((req, res, next) => {
+  res.set("Access-Control-Allow-Origin", process.env.FRONTEND_URL);
+  res.set("Access-Control-Allow-Headers", "Content-Type, Authorization, Accept");
+  next();
+});
+
+app.use(express.json());
 app.get("/health", (req, res) => {
   return res.status(200).json({ status: "ok" });
 });

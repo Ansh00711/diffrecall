@@ -1,7 +1,12 @@
 // Every request the screens send to the backend. Nothing else calls fetch.
+const API_URL = import.meta.env.VITE_API_URL;
+
+
 
 async function send(path, options) {
-  const res = await fetch(path, options);
+
+
+ const res = await fetch(API_URL + path, options);
   const data = await res.json().catch(() => null); // not JSON? then null
 
   if (!res.ok || data === null) {
